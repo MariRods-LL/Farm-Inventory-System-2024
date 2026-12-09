@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rastreamento do Pedido</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #d9f7d9; /* Fundo verde claro */
+        }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #f4f4f4;
+        }
+        h1{
+            text-align: center;
+        }
+
+    </style>
+    </head>
+<body>
+    <div class="container">
+        <h1>Rastreamento do Pedido</h1>
+        <form>
+            <div class="form-group">
+                <label for="nomeCliente">Digite seu Nome</label>
+                <input type="text" class="form-control" id="nomeCliente" required>
+            </div>
+            <!-- Alteração: Button para "type=button" -->
+            <button type="button" class="btn btn-primary" onclick="carregarCompras(event)">Rastrear</button>
+        </form>
+    </div>
+<br>
+<br>
+
+<h1>Lista de Compras</h1>
+
+<table id="comprasTable">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nome</th>
+            <th>Valor</th>
+            <th>Quantidade</th>
+            <th>Valor total</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- As compras serão inseridas aqui -->
+    </tbody>
+</table>
+
+<script>
+    // Função para carregar as compras
+    function carregarCompras(event) {
+        event.preventDefault(); // Previne o comportamento padrão de recarregar a página
+
+        const nome = document.getElementById("nomeCliente").value.trim(); // Pega o nome do cliente
+
+        if (!nome) {
+            alert('Por favor, digite o nome do cliente.');
+            return;
+        }
+
+        // Chama a API para buscar as compras
+        fetch(`http://localhost:4000/api/compras?nome=${encodeURIComponent(nome)}`)
+            .then(response => response.json()) // Converte a resposta para JSON
+            .then(data => {
+                const tableBody = document.querySelector("#comprasTable tbody");
+                tableBody.innerHTML = ''; // Limpa o conteúdo da tabela
+
+                if (data.length === 0) {
+                    const row = document.createElement("tr");
+                    row.innerHTML = `<td colspan="5">Nenhuma compra encontrada para "${nome}".</td>`;
+                    tableBody.appendChild(row);
+                } else {
+                    // Preenche a tabela com os dados de compras
+                    data.forEach(compra => {
+                        const row = document.createElement("tr");
+                        row.innerHTML = `
+                            <td>${compra.id}</td>
+                            <td>${compra.nome}</td>
+                            <td>R$ ${compra.valor.toFixed(2)}</td>
+                            <td>${compra.qta}</td>
+                            <td>R$ ${compra.valorTotal.toFixed(2)}</td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao carregar as compras:', error);
+            });
+    }
+</script>
+</body>
+</html>

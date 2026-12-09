@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34723.18
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PIM_IV_Trabalho", "PIM_IV_Trabalho\PIM_IV_Trabalho.csproj", "{A794F170-CC50-4141-B776-4F7BCC2D5340}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Controle", "Controle\Controle.csproj", "{6649D4F7-7E78-44D9-957C-E21F9C916859}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Modelo", "Modelo\Modelo.csproj", "{847F31D7-64BC-43A0-918C-4A823C512AA5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A794F170-CC50-4141-B776-4F7BCC2D5340}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A794F170-CC50-4141-B776-4F7BCC2D5340}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A794F170-CC50-4141-B776-4F7BCC2D5340}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A794F170-CC50-4141-B776-4F7BCC2D5340}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6649D4F7-7E78-44D9-957C-E21F9C916859}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6649D4F7-7E78-44D9-957C-E21F9C916859}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6649D4F7-7E78-44D9-957C-E21F9C916859}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6649D4F7-7E78-44D9-957C-E21F9C916859}.Release|Any CPU.Build.0 = Release|Any CPU
+		{847F31D7-64BC-43A0-918C-4A823C512AA5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{847F31D7-64BC-43A0-918C-4A823C512AA5}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{847F31D7-64BC-43A0-918C-4A823C512AA5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{847F31D7-64BC-43A0-918C-4A823C512AA5}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9E341314-A475-429D-8968-D09DA2446303}
+	EndGlobalSection
+EndGlobal

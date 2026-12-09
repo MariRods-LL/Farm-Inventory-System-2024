@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fazenda Urbana de Aquaponia</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #d9f7d9;
+        }
+        h3 {
+            color: #005700;
+            margin-bottom: 20px;
+        }
+        header h1, header h2 {
+            color: black;
+            text-decoration: none;
+        }
+        .product-item {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product-button {
+            margin-left: 10px;
+        }
+        #cart-summary, #checkout-options {
+            background-color: #e0f7e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #005700;
+        }
+        .category-title {
+            font-size: 1.2em;
+            color: #006600;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .notification {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            display: none;
+            text-align: center;
+        }
+        .left-align {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <header class="text-center py-4" style="background-color: #b2e0b2;">
+        <h1><strong>Fazenda Urbana de Aquaponia</strong></h1>
+        <h2><strong>Cultivando Sustentabilidade e Inovação</strong></h2>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <div class="container">
+            <a class="navbar-brand" href="#">Fazenda Urbana</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="#sobre-nos">Sobre Nós</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#produtos">Produtos e Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cadastro">Cadastro & Compra</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#localizacao">Localização</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#login">Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5">
+        <section id="sobre-nos" class="mb-4">
+            <h3 class="text-center"><strong>Sobre Nós</strong></h3>
+            <p class="left-align">Bem-vindo à Fazenda Urbana Aquapônica, onde a agricultura sustentável encontra a inovação. Nosso objetivo é produzir alimentos frescos e saudáveis respeitando o meio ambiente. O que é Aquaponia?
+               A aquaponia é um sistema que integra a criação de peixes e o cultivo de vegetais. Os resíduos dos peixes fornecem nutrientes para as plantas, enquanto as plantas filtram e purificam a água, criando um ciclo sustentável. Nossa História
+               Surgimos em 2023 com a missão de promover práticas agrícolas sustentáveis em áreas urbanas, contribuindo para a segurança alimentar e a redução do impacto ambiental.
+               Estamos localizados em um espaço que une a natureza à urbanidade, permitindo que nossa produção se integre ao cotidiano da cidade.
+               Nossos Processos Criação de Peixes: Utilizamos espécies adaptadas que crescem rapidamente e requerem menos recursos.
+               Cultivo de Vegetais: Nossas plantas são cultivadas em um ambiente controlado, garantindo qualidade e frescor.
+               Cuidado com o Meio Ambiente: Nossos métodos utilizam [99]% menos água em comparação à agricultura tradicional, promovendo a eficiência hídrica. Avaliação e Resultados
+               Realizamos avaliações constantes para garantir a qualidade dos nossos produtos. Nossos dados mostram que, em média, aumentamos a produção em [percentua 70]% ao ano, fornecendo alimentos livres de pesticidas e químicos.
+               Estamos abertos de [dias segunda-feira a sábado] das [08H as 20H]. Venha conhecer de perto nossa produção e como estamos transformando a agricultura urbana!
+               Na Fazenda Urbana Aquapônica, acreditamos que é possível alimentar a cidade de forma sustentável. Junte-se a nós nessa jornada!</p>
+        </section>
+
+        <section id="produtos" class="mb-4">
+            <h3 class="text-center"><strong>Produtos e Serviços</strong></h3>
+
+            <!-- Peixes -->
+            <div class="category-title">Peixes</div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Tilápia - R$ 15,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Tilápia', 15)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Tilápia', 15)">-</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Carpa - R$ 18,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Carpa', 18)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Carpa', 18)">-</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Jundiá - R$ 13,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Jundiá', 13)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Jundiá', 13)">-</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Lambari - R$ 12,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Lambari', 12)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Lambari', 12)">-</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hortaliças -->
+            <div class="category-title">Hortaliças</div>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Alface - R$ 5,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Alface', 5)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Alface', 5)">-</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Beterraba - R$ 7,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Beterraba', 7)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Beterraba', 7)">-</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Chá - R$ 8,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Chá', 8)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Chá', 8)">-</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Tempero - R$ 4,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Tempero', 4)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Tempero', 4)">-</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="product-item">
+                        <span>Morango - R$ 10,00</span>
+                        <button class="btn btn-success btn-sm" onclick="addToCart('Morango', 10)">+</button>
+                        <button class="btn btn-danger btn-sm" onclick="removeFromCart('Morango', 10)">-</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div id="notification" class="notification"></div>
+
+        <section id="cart-summary">
+            <div>
+                <span id="cart-quantity">Itens no Carrinho: 0</span> |
+                <span id="cart-total">Total: R$ 0,00</span>
+            </div>
+        </section>
+
+        <!-- Detalhes do Carrinho -->
+        <section id="cart-details" class="mt-4" style="display:none;">
+            <h4>Detalhes do Carrinho</h4>
+            <ul id="cart-items" class="list-group"></ul>
+        </section>
+
+        <section id="login" class="mb-4">
+            <h3 class="text-center"><strong>Login</strong></h3>
+            <form onsubmit="handleLogin(event)" class="text-center">
+                <div class="form-group">
+                    <input type="email" class="form-control" id="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" id="password" placeholder="Senha" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </section>
+
+        <section id="checkout-options" style="display:none;">
+            <h3 class="text-center"><strong>Finalizar Compra</strong></h3>
+            <div>
+                <p>Selecione a forma de pagamento:</p>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentOption" id="pix" value="pix">
+                    <label class="form-check-label" for="pix">Pix</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentOption" id="creditCard" value="creditCard">
+                    <label class="form-check-label" for="creditCard">Cartão de Crédito (2x)</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paymentOption" id="boleto" value="boleto">
+                    <label class="form-check-label" for="boleto">Boleto Bancário</label>
+                </div>
+                <button class="btn btn-success mt-3" onclick="finalizePurchase()">Finalizar Compra</button>
+            </div>
+            <div id="tracking-code" class="mt-3" style="display:none;">
+                <p>Código de Rastreio: <span id="tracking-number"></span></p>
+            </div>
+        </section>
+
+        <section id="cadastro" class="mb-4">
+            <h3 class="text-center"><strong>Cadastro & Compra</strong></h3>
+            <p class="text-center"><a href="cadastro.html" class="btn btn-primary">Clique aqui para se cadastrar e realizar sua compra.</a></p>
+            <p class="text-center"><a href="rastreamento.html" class="btn btn-secondary">Clique aqui para rastrear sua entrega.</a></p>
+        </section>
+
+        <!-- Contato -->
+        <section id="contato" class="mb-4">
+            <h3 class="text-center"><strong>Contato</strong></h3>
+            <p class="text-center">Email: contato@fazendaurbana.com</p>
+            <p class="text-center">Telefone: (11) 4002-8922</p>
+        </section>
+
+        <!-- Localização -->
+        <section id="localizacao" class="mb-4">
+            <h3 class="text-center"><strong>Localização</strong></h3>
+            <p class="text-center">Estamos localizados, na Avenida Paulista, 666 | 09310-680 - São Paulo / SP - Brasil.</p>
+        </section>
+    </main>
+
+    <footer class="text-center py-3" style="background-color: #b2e0b2;">
+        <p>&copy; 2024 Fazenda Urbana de Aquaponia. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        let cart = {};
+        let isLoggedIn = false;
+
+        function addToCart(product, price) {
+            if (!cart[product]) {
+                cart[product] = { quantity: 0, price: price };
+            }
+            cart[product].quantity++;
+            updateCartDisplay();
+            showNotification(`${product} adicionado ao carrinho!`);
+        }
+
+        function removeFromCart(product, price) {
+            if (cart[product] && cart[product].quantity > 0) {
+                cart[product].quantity--;
+                if (cart[product].quantity === 0) {
+                    delete cart[product];
+                }
+                showNotification(`${product} removido do carrinho!`);
+            }
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            let totalItems = 0;
+            let totalPrice = 0;
+            let cartItems = '';
+
+            for (let product in cart) {
+                totalItems += cart[product].quantity;
+                totalPrice += cart[product].quantity * cart[product].price;
+                cartItems += `<li class="list-group-item">${product} - R$ ${cart[product].price.toFixed(2)} x ${cart[product].quantity}</li>`;
+            }
+
+            document.getElementById('cart-quantity').innerText = `Itens no Carrinho: ${totalItems}`;
+            document.getElementById('cart-total').innerText = `Total: R$ ${totalPrice.toFixed(2)}`;
+            document.getElementById('cart-items').innerHTML = cartItems;
+
+            document.getElementById('cart-details').style.display = totalItems > 0 ? 'block' : 'none';
+        }
+
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.innerText = message;
+            notification.style.display = 'block';
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000); // Esconde a notificação após 3 segundos
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            // Simulação de autenticação (a lógica real deve verificar contra um banco de dados)
+            if (email && password) {
+                isLoggedIn = true;
+                alert('Login bem-sucedido!');
+                document.getElementById('login').style.display = 'none';
+                document.getElementById('checkout-options').style.display = 'block';
+                updateCartDisplay();
+            }
+        }
+
+        function finalizePurchase() {
+            if (!isLoggedIn) {
+                alert('Você deve estar logado para finalizar a compra.');
+                return;
+            }
+
+            const trackingNumber = Math.floor(Math.random() * 1000000); // Gera um número aleatório como código de rastreio
+            document.getElementById('tracking-number').innerText = trackingNumber;
+            document.getElementById('tracking-code').style.display = 'block';
+            alert('Compra finalizada com sucesso! Código de rastreio gerado.');
+        }
+    </script>
+</body>
+</html>

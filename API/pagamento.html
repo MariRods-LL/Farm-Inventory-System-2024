@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário de Pagamento</title>
+    <style>
+	
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://farmhacker.com/wp-content/uploads/2020/03/green-pasture-with-four-red-barns-and-a-beautiful-sunset-farm-background-wallpaper-pictures-scaled.jpg');
+			 background-attachment: fixed;
+             background-size: cover;
+			background-repeat: no-repeat;
+            padding: 20px;
+        }
+        .container {
+            max-width: 400px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+			color : #c7f1d0;
+			text-shadow : -1px 4px 8px rgba(0, 0, 0, 1);
+        }
+		h3 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .form-group input {
+            width: 94%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .form-group button {
+            width: 100%;
+            padding: 10px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+        .form-group button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+<h1 style="font-size:300%;">Fazenda Urbana de Aquaponia</h1>
+<div class="container">
+    
+    <h3>Pagamento da Compra</h3>
+    <form id="payment-form" action="http://localhost:4000/api/payment/confirm" method="POST">
+        <div class="form-group">
+            <label for="card-name">Nome do Titular do Cartão</label>
+            <input type="text" id="card-name" name="CardName" required>
+        </div>
+        <div class="form-group">
+            <label for="card-number">Número do Cartão</label>
+            <input type="text" id="card-number" name="CardNumber" required placeholder="XXXX-XXXX-XXXX-XXXX">
+        </div>
+        <div class="form-group">
+            <label for="expiry-date">Data de Validade (MM/AA)</label>
+            <input type="text" id="expiry-date" name="ExpiryDate" required placeholder="MM/AA">
+        </div>
+        <div class="form-group">
+            <label for="cvv">Código de Segurança (CVV)</label>
+            <input type="text" id="cvv" name="Cvv" required placeholder="XXX">
+        </div>
+        <div class="form-group">
+            <button type="submit">Pagar</button>
+        </div>
+    </form>
+</div>
+
+<script>
+
+document.getElementById('payment-form').addEventListener('submit', async function (event) {
+            event.preventDefault(); // Evita o comportamento padrão do formulário
+
+            // Captura os valores dos campos
+            const formData = {
+                CardName: document.getElementById('card-name').value,
+                CardNumber: document.getElementById('card-number').value,
+                ExpiryDate: document.getElementById('expiry-date').value,
+                Cvv: document.getElementById('cvv').value
+            };
+
+            try {
+                // Faz a requisição para o servidor Node.js
+                const response = await fetch('http://localhost:4000/api/payment/confirm', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                
+                // Mostra a mensagem de sucesso ou erro
+                if (response.ok) {
+                    const result = await response.json();
+                    alert(result.message); // Compra realizada com Sucesso
+                } else {
+                    error = await response.json();
+                    alert(result.message); // Erro ao processar o pagamento
+                }
+            } catch (err) {
+                console.error('Erro ao enviar requisição:', err);
+                alert('Erro ao conectar com o servidor:',err);
+            }
+        });
+</script>
+</body>
+</html>
