@@ -1,5 +1,5 @@
 
-# Fazenda Urbana de Aquaponia
+# Sistema de gestão para Fazenda Urbana 
 
 **Projeto acadêmico desenvolvido em 2024 — Análise e Desenvolvimento de Sistemas**
 
@@ -15,9 +15,9 @@
 
 ![1796838561332](image/README/1796838561332.png)
 
-O Fazenda Urbana de Aquaponia é um projeto acadêmico desenvolvido em 2024 como parte das atividades da graduação em Análise e Desenvolvimento de Sistemas.
+O Sistema de gestão para Fazenda Urbana é um projeto acadêmico desenvolvido em 2024 como parte das atividades da graduação em Análise e Desenvolvimento de Sistemas.
 
-A proposta consiste em um sistema de gerenciamento de uma fazenda urbana de aquaponia, permitindo o cadastro de usuários, gerenciamento de produtos, compras e consulta de pedidos.
+A proposta consiste em um sistema de gerenciamento de uma fazenda, permitindo o cadastro de usuários, gerenciamento de produtos, compras e consulta de pedidos.
 
 O projeto foi desenvolvido com o objetivo de aplicar conhecimentos adquiridos durante a graduação, especialmente em programação orientada a objetos, desenvolvimento de aplicações desktop, banco de dados e integração entre tecnologias.
 
@@ -185,9 +185,9 @@ O repositório tem finalidade educacional e de portfólio, preservando o trabalh
 
 ## About the project
 
-Fazenda Urbana de Aquaponia (Urban Aquaponics Farm) is an academic project developed in 2024 as part of an Associate Degree in Systems Analysis and Development.
+ Is an academic project developed in 2024 as part of an Associate Degree in Systems Analysis and Development.
 
-The project proposes a management system for an urban aquaponics farm, supporting user registration, product management, purchases, and order inquiries.
+The project proposes a management system for an urban a farm, supporting user registration, product management, purchases, and order inquiries.
 
 It was developed to apply knowledge acquired throughout the degree program, particularly object-oriented programming, desktop application development, database management, and technology integration.
 
